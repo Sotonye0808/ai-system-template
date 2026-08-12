@@ -19,6 +19,8 @@
 | Updates all freshness metadata                       | Does not skip drift that is inconvenient to fix              |
 | Produces a discrepancy report                        | Does not run automatically — must be explicitly invoked      |
 
+**Chains to:** `None` — this is the terminal deep sync (the heavier end of the `sync-context.md` / `update-ai-system.md` pair). Its findings feed the next human decision; it does not auto-trigger further commands.
+
 ---
 
 ## Required Inputs

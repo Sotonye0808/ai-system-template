@@ -12,6 +12,9 @@ A vendor-neutral, model-agnostic framework for AI-assisted software development.
 - **Interruption-safe.** Checkpoint tracking means any session can be resumed after a crash, reset, or context switch.
 - **File-based state.** No external database — everything is Markdown with structured metadata, works in any repo with any toolchain.
 - **Pattern discipline.** Config-driven, fallback-safe, single-source-of-truth engineering standards are enforced through the quality gate, not left as unstated convention.
+- **Skills layer.** Narrow, reusable, on-demand expertise units self-invoke mid-task; swap a skill without touching a core role file.
+- **Tool registry.** Every external resource evaluated is recorded once — what it does, the verdict, why — so sessions never re-litigate or forget.
+- **Update propagation.** Projects pull template updates by diff, never silent overwrite.
 
 ## Directory Contract
 
@@ -20,7 +23,10 @@ ai-system/
 ├── protocols/          # How any agent behaves (entry, tiering, QA, escalation, verification)
 ├── agents/             # Role definitions (function-based: Planner, Architect, Implementer, etc.)
 ├── commands/           # Reusable command pipelines (execute-feature, dev-cycle, fix-build, etc.)
+├── skills/             # On-demand expertise units (SKILL.md + trigger self-invocation)
+├── tools/              # External resource registry (registry.md + integrations/ docs)
 ├── standards/          # Engineering principles — how code should be written and structured
+├── design-references/  # Pulled reference-design languages (Tier 4, human reconciliation)
 ├── system-architecture.md  # Structural docs with freshness metadata
 ├── project-context.md      # Project goals and constraints
 ├── design-system.md        # UI/UX rules
@@ -46,6 +52,8 @@ ai-system/
    Directive: [describe your project — e.g., "Next.js + Node.js marketplace app"]
    ```
 
+   This records the installed template version in `ai-context.md`, which is what enables `pull-template-update.md` later.
+
 3. Start your first development cycle:
    ```
    Execute command: dev-cycle.md
@@ -59,8 +67,8 @@ The system uses four tiers to adapt to any context budget:
 | --------------- | ------------ | ----------------------------------------------------------------------- | ---------------------- |
 | 1 — Always Read | ~1.5k        | ai-context.md, context-tiering.md, quality-gate.md, escalation-rules.md | Every session          |
 | 2 — Task Scope  | ~3k          | task-queue.md, role file, system-architecture.md, repair-system.md      | When task is known     |
-| 3 — On Demand   | ~5k          | project-context.md, design-system.md, memory/, index/                   | When domain is touched |
-| 4 — Reference   | ~1.5k        | architecture-history.md, test-plan.md, session-log.md                   | When explicitly needed |
+| 3 — On Demand   | ~5k          | project-context.md, design-system.md, memory/, index/, skills/, tools/   | When domain is touched |
+| 4 — Reference   | ~1.5k        | architecture-history.md, test-plan.md, session-log.md, design-references/ | When explicitly needed |
 
 ## Quality Gate
 
@@ -92,6 +100,10 @@ Every command runs this checklist before declaring work complete:
 | `cloud-session.md`     | Async/unattended session protocol                   |
 | `update-ai-system.md`  | Sprint-end deep sync                                |
 | `audit-drift.md`       | Deep consistency check                              |
+| `audit-sources.md`     | Evaluate a batch of external resources into the registry |
+| `visual-review.md`     | Live-preview comparison against the design system   |
+| `generate-design-md.md` | Extract a reference site's design language         |
+| `pull-template-update.md` | Pull-based template update propagation            |
 
 ## Integration
 

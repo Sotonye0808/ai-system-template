@@ -3,6 +3,7 @@
 > **Metadata**
 > - last-updated-by: (set on first update)
 > - last-verified-against-code: (set after task-list review)
+> - last-synced: [timestamp of the last `checkpoints/in-progress.md` write or `session-log.md` entry covering this queue] — keeps `audit-drift.md` able to catch a queue that drifted from its checkpoint without a human noticing manually
 > - staleness-policy: re-verify before each session
 
 > **Overview:** Sprint-level task queue with complexity tagging. Agents execute tasks top to bottom within the current sprint. Each task is sized so it can be completed in a single session.
@@ -45,6 +46,8 @@ Tags help agents self-select whether a task needs the full `execute-feature.md` 
 | Size | Task |
 |------|------|
 | [tag] | [task description] |
+| [XL] | Package the `ai-system` kit for versioned install (npm / GitHub Releases) for distribution beyond "clone the template repo" — deferred stretch goal from template v3 |
+| [XL] | Optional `integrations/opencode/` adapter mapping `ai-system` commands to opencode-specific slash-commands (multi-manifest pattern, `AGENTS.md` + `opencode.json`), clearly labeled so the core kit stays vendor-neutral — deferred stretch goal from template v3 |
 
 ---
 
