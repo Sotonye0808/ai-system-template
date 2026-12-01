@@ -36,6 +36,14 @@ Each skill folder contains:
 
 ---
 
+## Optional Stack Packs (`skills/packs/`)
+
+Add-on skill packs per language, framework, or platform. **Completely optional:** with no pack installed, the core kit works identically. `bootstrap-project.md` asks which packs to install and records them in `ai-context.md`.
+
+See `skills/packs/README.md` for the 11 initial packs (`python-data`, `angular`, `spring-boot`, `laravel`, `dotnet`, `docker-k8s`, `aws`, `github-actions`, `django`, `rag-llm`, `security-owasp`).
+
+---
+
 ## Spec Provenance
 
 The `SKILL.md` contract (name + trigger frontmatter, self-invocation, references split) follows the cross-tool Agent Skills spec. Canonical spec reference: `anthropics/skills` (see `tools/registry.md`; also `tools/integrations/anthropics-skills.md`). One prominent implementation of the same spec: `coreyhaines31/marketingskills` (structure adopted, domain content not). The spec is the tie-breaker for any format question.

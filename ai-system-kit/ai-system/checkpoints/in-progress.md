@@ -17,6 +17,13 @@
 **Command Being Executed:**
 [command-name.md]
 
+## Preflight Receipt
+
+- **Command:** [command-name.md]
+- **Tier files loaded:** [e.g. ai-context.md, context-tiering.md, quality-gate.md, escalation-rules.md]
+- **Files read:**
+  - [path/to/file.md] | #[First Heading]
+
 **Directive / Task:**
 [the original directive or task description]
 

@@ -27,6 +27,9 @@
 **Assumptions Made:**
 [Any assumptions logged per the quality gate]
 
+**Chain Ledger:**
+- chain: <command> -> <next> | ran | skipped(<reason>)
+
 **Notes / Blockers:**
 [Anything the next agent needs to know]
 ```

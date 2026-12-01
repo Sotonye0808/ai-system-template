@@ -79,7 +79,14 @@ These are the mechanical checks behind §9 (checkpoint/task-queue coupling) and 
 - **Test:** compare the task-queue `last-synced` marker (or file mtime) against `session-log.md`'s newest entry and `in-progress.md`'s timestamp. A mutation with no matching trace is a violation.
 
 ### Mandatory Chain Order
-- **Check:** for a command whose `Contract` table names a mandatory `Chains to` target, does `session-log.md` show the chained command's entry immediately following this command's own entry?
-- **Test:** read the command's contract row → find its entry in `session-log.md` → verify the chained command's entry appears next. Log-order is the check; a missing chain entry is a violation.
+- **Check:** for a command whose `Contract` table names a mandatory `Chains to` target, does `session-log.md` show both:
+  1. The chained command's entry immediately following this command's own entry, AND
+  2. A `chain: <command> -> <next> | ran | skipped(<reason>)` ledger line under `**Chain Ledger:**`?
+- **Test:** read the command's `Chains to` row → verify the `chain:` ledger line exists in `session-log.md` and matches `ran` (or `skipped(<reason>)` only when the documented conditional trigger did not fire). Missing or unjustified `skipped` entries are compliance violations.
+
+### Preflight Receipt & Adapter Drift Checks
+- **Preflight receipt:** when `checkpoints/in-progress.md` is active (`In Progress`), verify the `## Preflight Receipt` lists the command, tier files loaded, and files read (`path | #heading`).
+- **Index staleness:** verify `index/file-summaries.md` dates are not older than the latest commit touching those files, and `index/state.md` is under 30 lines.
+- **Adapter shims:** verify any installed tool shims (listed in `integrations/adapters/README.md`, including `AGENTS.md` and tool-specific root shims) contain pointers only — no copied `ai-system/` rules.
 
 Every command's contract — including new v3 commands — must declare its own `Chains to` row using this same convention.

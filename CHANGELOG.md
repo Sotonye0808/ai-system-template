@@ -2,7 +2,39 @@
 
 Semantic versioning. Each release lists changes for projects bootstrapped from an earlier template version.
 
-## [Unreleased]
+## [4.0.0] — v4 upgrade (includes v3.1 Program Hub & Adapters)
+
+Hardens protocol obedience for small/fast models, introduces index-first navigation, seeds `repair-seeds/` from real production incidents across multiple projects, adds 11 optional stack packs, integrates the cross-project Program Hub and tool adapters, and exposes the kit as an MCP server.
+
+**Obedience hardening**
+- `checkpoints/in-progress.md` — added `## Preflight Receipt` (command, tier files loaded, files read with first heading); checked by `audit-drift.md`.
+- All 17 `commands/*.md` — rewritten with atomic numbered steps, explicit `Done when:` lines, `chain:` ledger logging in `checkpoints/session-log.md`, and `## Before You Stop` checklists.
+- `protocols/small-model-profile.md` — compact <=40-line profile for tight context windows and lightweight models.
+- `protocols/verification-rules.md` — mechanically verifies `chain:` ledger lines, preflight receipts, index staleness, and pointer-only adapter shims.
+- `evals/` — per-command bad/good transcript evaluation cases for all 17 commands.
+
+**Index-first navigation (token economy)**
+- `index/repo-map.md` — enforces one-line-per-directory/key-file format.
+- `index/file-summaries.md` (new) — 1–3 line source file summaries with exports and `last-changed` dates.
+- `index/state.md` (new) — <30-line live state file (phase, active slice, last green test run, blockers).
+- `sync-context.md` and `update-ai-system.md` — regenerate indexes and flag stale summaries whose `last-changed` date trails the file's latest git commit.
+
+**Self-repair & org-derived seeds**
+- `repair-seeds/` (new) — 12 genericized failure classes seeded from real incidents across `sotonye-dagogo-dev` projects (Along, Crellab, Transact Store / HarvestHub, HICC / CIS, Homewolves, NLD, Bedroom Chapters, Asset Mgmt, Convorchestrate, Portfolio Website, Signature App, HR ID Card Automata, `.github-workflows`), covering PR-against-`main`, workflow aliases/rate-limits, Vercel monorepo & Fluid CPU, Next.js RSC/hydration, Postgres poolers, ORM drift, auth/volatile tokens, payment/webhook idempotency, provider timeouts, CSS/dark mode tokens, test/CI traps, and Angular SSR.
+- `repair-system.md` — upgraded to link `repair-seeds/` by symptom keyword and summarize universal cross-project patterns.
+- `fix-build.md` searches `repair-seeds/` before debugging from scratch; `update-ai-system.md` proposes candidate seeds after fixes (owner approves).
+
+**Optional stack packs (`skills/packs/`)**
+- 11 optional add-on packs with `PACK.md` + `SKILL.md` skills: `python-data`, `angular`, `spring-boot`, `laravel`, `dotnet`, `docker-k8s`, `aws`, `github-actions`, `django`, `rag-llm`, `security-owasp`.
+- `bootstrap-project.md` asks which packs to install and records `Stack Packs:` in `ai-context.md`.
+
+**Program Hub & Tool Adapters (v3.1 + v4)**
+- `program-hub-kit/` — cross-project Program Hub (`roadmap.md`, `skill-gap-matrix.md`, `project-registry.md`, `learning-log.md`, `public-posts.md`, `prds/TEMPLATE.md`, `learning/data-kit.md`).
+- `commands/update-program.md` — syncs project state up to the hub (never edits `public-posts.md`); `dev-cycle.md` recommends it when a slice finishes.
+- `integrations/adapters/` — pointer-only shims (`AGENTS.md`, `CLAUDE.md`, `copilot-instructions.md`, `cursor-rules.md`) and adapter docs (`opencode.md`, `antigravity.md`, `claude-code.md`, `github-copilot.md`, `cursor.md`, `mcp.md`), verified pointer-only by `audit-drift.md`.
+
+**MCP Server (`mcp-server/`)**
+- Stdio MCP server (`@modelcontextprotocol/sdk`) exposing all `ai-system` docs as resources, all 17 commands as prompts, and tools for orientation, commands, skills/packs, symptom-ranked `search_repair_system`, doc search, evals, and deterministic `check_system_health`.
 
 ## [3.0.0] — v3 upgrade
 

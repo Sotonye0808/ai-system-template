@@ -23,6 +23,7 @@
 | Database         | [e.g. PostgreSQL]                 |
 | Styling          | [e.g. Tailwind CSS + Ant Design]  |
 | Deployment       | [e.g. Vercel + Railway]           |
+| Stack Packs      | [none / list installed packs]     |
 
 ---
 
@@ -43,6 +44,8 @@ Start with: `ai-system/protocols/entry-protocol.md`
 Two catalogs worth knowing exist (read on demand, not up front):
 - Skills catalog: `ai-system/skills/README.md` (Tier 3 — load a skill's `SKILL.md` when its trigger matches)
 - Tool/resource registry: `ai-system/tools/registry.md` (Tier 3 — check before doing by hand what a registered tool does)
+- Program link (cross-project goals, Tier 3): [path or URL of the Program Hub repo — set at bootstrap; see `program-hub-kit/README.md`]
+- Live state & indexes: `ai-system/index/state.md` (check index files first before scanning source files)
 
 ---
 
