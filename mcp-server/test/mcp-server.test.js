@@ -162,3 +162,12 @@ test('MCP StdioClientTransport boots index.js cleanly over stdio', async () => {
 
   await client.close();
 });
+
+test('resolveKitPaths accepts a dotted .ai-system project folder', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-system-dot-'));
+  fs.mkdirSync(path.join(root, '.ai-system'));
+  fs.writeFileSync(path.join(root, 'ai-context.md'), '# ctx\n');
+  const paths = resolveKitPaths(root);
+  assert.equal(paths.mode, 'project');
+  assert.equal(path.basename(paths.aiSystemDir), '.ai-system');
+});

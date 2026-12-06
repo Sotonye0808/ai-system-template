@@ -35,7 +35,7 @@
    - `ai-system/protocols/entry-protocol.md`, `context-tiering.md`, `verification-rules.md`
    - `ai-system/skills/README.md`
    - `ai-system/index/repo-map.md` (switch to one-line-per-dir/key-file format)
-   - `ai-context.md` — add `Stack Packs`, `Program link`, and `index/state.md` pointer; bump `installed-ai-system-version: 4.0.0`
+   - `ai-context.md` — add `Stack Packs`, `Program link`, and `index/state.md` pointer; bump `installed-ai-system-version: 4.0.1`
 5. **Preserve all project-owned data**:
    - Keep your existing `planning/task-queue.md`, `planning/project-plan.md`, `memory/*`, `checkpoints/session-log.md`, `summaries/dev-history.md`, `testing/*`, `system-architecture.md`, `design-system.md`, `project-context.md`, and `repair-system.md` entries. Add the `## Preflight Receipt` section to `checkpoints/in-progress.md` and `**Chain Ledger:**` to `checkpoints/session-log.md` log format.
 6. **Verify via `audit-drift.md`** (or `check_system_health` in `mcp-server/`) and run `sync-context.md` to generate `index/file-summaries.md` and `index/state.md`.

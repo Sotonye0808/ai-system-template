@@ -34,7 +34,7 @@ export function createAiSystemMcpServer(rootDir) {
 
   const server = new McpServer({
     name: 'ai-system',
-    version: paths.version || '4.0.0',
+    version: paths.version || '4.0.1',
   });
 
   // --- Resources: expose ai-context.md + ai-system/**/*.md ---

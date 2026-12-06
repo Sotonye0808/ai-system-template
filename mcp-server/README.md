@@ -1,6 +1,6 @@
 # `ai-system` MCP Server
 
-Exposes the `ai-system` v4 kit (or any bootstrapped project's `ai-system/` directory) over the **Model Context Protocol (MCP)** using stdio transport.
+Exposes the `ai-system` v4 kit (or any bootstrapped project's `ai-system/` or `.ai-system/` directory) over the **Model Context Protocol (MCP)** using stdio transport.
 
 ## Capabilities Exposed
 

@@ -1,4 +1,4 @@
-# AI-Assisted Development System (`ai-system`) — v4.0.0
+# AI-Assisted Development System (`ai-system`) — v4.0.1
 
 ## Overview
 
@@ -18,7 +18,7 @@ A vendor-neutral, model-agnostic framework for AI-assisted software development.
 
 ```
 ai-system-template/
-├── VERSION                         # 4.0.0
+├── VERSION                         # 4.0.1
 ├── CHANGELOG.md                    # Release history
 ├── MIGRATION.md                    # v1 → v2 migration
 ├── V2_TO_V3_MIGRATION.md           # v2 → v3 migration

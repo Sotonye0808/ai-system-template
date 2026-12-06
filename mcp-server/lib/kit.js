@@ -8,7 +8,11 @@ import path from 'node:path';
  */
 export function resolveKitPaths(rootDir) {
   const absRoot = path.resolve(rootDir);
-  const directAiSystem = path.join(absRoot, 'ai-system');
+  // A bootstrapped project may use `ai-system/` or the dotted `.ai-system/` (both are valid).
+  const plain = path.join(absRoot, 'ai-system');
+  const dotted = path.join(absRoot, '.ai-system');
+  const isDir = (p) => fs.existsSync(p) && fs.statSync(p).isDirectory();
+  const directAiSystem = isDir(plain) || !isDir(dotted) ? plain : dotted;
   const kitAiSystem = path.join(absRoot, 'ai-system-kit', 'ai-system');
 
   let aiSystemDir;
@@ -18,7 +22,10 @@ export function resolveKitPaths(rootDir) {
 
   if (fs.existsSync(directAiSystem) && fs.statSync(directAiSystem).isDirectory()) {
     aiSystemDir = directAiSystem;
-    aiContextPath = path.join(absRoot, 'ai-context.md');
+    const dottedContext = path.join(absRoot, '.ai-context.md');
+    aiContextPath = !fs.existsSync(path.join(absRoot, 'ai-context.md')) && fs.existsSync(dottedContext)
+      ? dottedContext
+      : path.join(absRoot, 'ai-context.md');
     adaptersDir = path.join(absRoot, 'integrations', 'adapters');
     mode = 'project';
   } else if (fs.existsSync(kitAiSystem) && fs.statSync(kitAiSystem).isDirectory()) {
@@ -28,7 +35,7 @@ export function resolveKitPaths(rootDir) {
     mode = 'template';
   } else {
     throw new Error(
-      `Could not find ai-system/ or ai-system-kit/ai-system/ under ${absRoot}`
+      `Could not find ai-system/, .ai-system/ or ai-system-kit/ai-system/ under ${absRoot}`
     );
   }
 

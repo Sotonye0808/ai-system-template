@@ -23,6 +23,8 @@ Every tool starts from the same entry point: `ai-context.md`, then `ai-system/pr
 | `cursor-rules.md` | Shim | Pointer-only shim to copy to `.cursor/rules/ai-system.mdc` or `.cursorrules` |
 | `opencode.md` | Doc | Remote workflow (GitHub comment trigger, aliases, fallback chain) |
 | `antigravity.md` | Doc | Antigravity IDE setup and remote options |
+| `cline.md` | Doc | Cline setup, bring-your-own-key remote runner, fallback |
+| `kilo.md` | Doc | Kilo CLI (opencode fork) setup and remote runner |
 | `claude-code.md` | Doc | Claude Code setup and MCP wiring |
 | `github-copilot.md` | Doc | GitHub Copilot setup and remote PR targeting notes |
 | `cursor.md` | Doc | Cursor setup and MCP wiring |

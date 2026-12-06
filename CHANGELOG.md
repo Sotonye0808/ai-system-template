@@ -2,6 +2,25 @@
 
 Semantic versioning. Each release lists changes for projects bootstrapped from an earlier template version.
 
+## [4.0.1] — Adapter and MCP portability patch
+
+Adds the Cline and Kilo adapters from the December 2026 headless-runner work, updates Antigravity to the verified SDK path, and lets the MCP server read projects that use the dotted `.ai-system/` and `.ai-context.md` layout. No command semantics or project-owned data change.
+
+**Adapters & documentation**
+- `integrations/adapters/cline.md` (new) — bring-your-own-key Cline CLI/VS Code setup, fallback order, and MCP injection.
+- `integrations/adapters/kilo.md` (new) — Kilo CLI (opencode fork) setup, config, and MCP injection.
+- `integrations/adapters/antigravity.md` — verified against `google-antigravity` 0.1.24; documents the headless GitHub-comment runner and the rules for any headless run.
+- `integrations/adapters/opencode.md` — documents interrupted-run recovery (WIP branch, draft PR, checkpoint note) and cross-tool fallbacks.
+- `integrations/adapters/mcp.md` — documents CI injection for opencode, Antigravity, Cline, and Kilo runners.
+
+**MCP server**
+- `mcp-server/lib/kit.js` — resolves either `ai-system/` or `.ai-system/`, and either `ai-context.md` or `.ai-context.md`.
+- `mcp-server/test/mcp-server.test.js` — regression test for the dotted project layout.
+- Version metadata aligned to `4.0.1` in `VERSION`, `mcp-server/package.json`, and the server fallback.
+
+**Upgrade**
+Run `Execute command: pull-template-update.md`. The change is additive except for the adapter docs and the MCP path resolver, so a normal diff-based merge is enough.
+
 ## [4.0.0] — v4 upgrade (includes v3.1 Program Hub & Adapters)
 
 Hardens protocol obedience for small/fast models, introduces index-first navigation, seeds `repair-seeds/` from real production incidents across multiple projects, adds 11 optional stack packs, integrates the cross-project Program Hub and tool adapters, and exposes the kit as an MCP server.

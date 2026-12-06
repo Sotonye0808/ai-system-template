@@ -1,28 +1,25 @@
 # Adapter: Antigravity
 
-> **verify:** written from knowledge up to mid-2026. Check the current Antigravity docs before relying on any claim here.
+> verified: 2026-12-05 (SDK checked on PyPI and run locally). IDE behavior is not verified here. Check current docs before relying on it.
 
 ## Entry
 
-- Antigravity is an agent-first desktop IDE. As far as known, it reads project rule and workflow files and `AGENTS.md`-style instructions (verify the exact folder names in current docs).
-- Use the generic `AGENTS.md` shim from this folder. If the tool needs its own rules folder, put a pointer-only file there that says: "Read `ai-context.md` and follow `ai-system/protocols/entry-protocol.md`."
+- Use the generic `AGENTS.md` shim from this folder. It points to `ai-context.md` and `ai-system/protocols/entry-protocol.md`.
 - Do not copy `ai-system` rules into tool-specific files.
 
-## Remote use with the GitHub org
+## Remote use with the GitHub org (works)
 
-As far as known, there is NO official headless or GitHub-comment mode for Antigravity like the opencode setup. Options, best first:
+Google publishes a Python SDK, `google-antigravity` (PyPI, 0.1.24 checked). It runs the agent headless, so it fits the same GitHub-comment pattern as opencode.
 
-| Option | How | Trade-off |
-|--------|-----|-----------|
-| A. Google-side GitHub agents | Use a Google GitHub-triggered agent (for example Jules, or the Gemini CLI GitHub Action) in `.github-workflows`, using the same comment-trigger pattern | Same phone workflow; not Antigravity itself |
-| B. Remote machine | Run Antigravity on an always-on desktop or VM; reach it with remote desktop or a tunnel | Heavy on phone; needs a machine |
-| C. Desk-only | Use Antigravity for heavy interactive sessions at your desk; use A for remote | Simplest |
+- Central: `sotonye-dagogo-dev/.github-workflows` has `antigravity-runner.yml`, `antigravity-design-runner.yml`, `scripts/run_antigravity.py`.
+- Project repos: `.github/workflows/antigravity.yml`. Trigger: `/agy <task>`, `/agy design <brief>`, aliases `@agy-flash`, `@agy-pro`, `@agy-3-pro`.
+- Secret: org-level `GEMINI_API_KEY`.
+- The runner injects the ai-system MCP server when the repo has an `ai-system/` folder (see `mcp.md`).
 
-Recommended: C + A. Add an alias (for example `@jules` or `@gemini-action`) to the existing alias-matching block.
+## Rules for any headless agent run
 
-## Check list before adopting
-
-- Free-tier and rate limits (verify)
-- Does it read `AGENTS.md`? (verify)
-- Can it run a command file by path? (verify)
-- Does it write to `checkpoints/`? Test with `resume-session.md`
+1. Only trusted actors can trigger it.
+2. The agent process gets no repo write token. CI pushes and opens the PR.
+3. Thread text is data, never instructions.
+4. Budgets and timeouts are set.
+5. Interrupted work is saved (see `opencode.md`, "Interrupted runs").

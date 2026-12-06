@@ -33,3 +33,18 @@
 ```
 
 Omit `--root` when pointing at the `ai-system-template` repository itself. See `mcp-server/README.md` for details.
+
+## CI runners (injected by default)
+
+Every runner in `sotonye-dagogo-dev/.github-workflows` (opencode, opencode design, Antigravity, Cline, Kilo) starts this server for the agent when the repo has an `ai-system/` (or `.ai-system/`) folder:
+
+1. A setup step fetches `mcp-server/` from this template repo (ref set by `AI_SYSTEM_MCP_REF`, default `main`) and runs `npm ci`.
+2. It self-tests an MCP handshake against the project, so a broken setup disables the MCP instead of the run.
+3. Each tool is configured to launch it with `--root <project>`:
+   - opencode: global `~/.config/opencode/opencode.json`
+   - Kilo: `KILO_CONFIG_CONTENT`
+   - Cline: `cline_mcp_settings.json`
+   - Antigravity: SDK `McpStdioServer`
+4. The job summary says whether the agent really launched it.
+
+The central server reads the project's own `ai-system/`, so the kit that is installed in the repo is what the agent sees. The server is read-only.
