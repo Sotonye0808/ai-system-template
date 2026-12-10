@@ -3,9 +3,9 @@
 > **Metadata**
 > - last-updated-by: (set on first update)
 > - last-verified-against-code: (set after graph review)
-> - staleness-policy: auto-regenerable — can be derived from import analysis tools. Manual content only for conventions and rules that cannot be inferred from code.
+> - staleness-policy: auto-regenerable - can be derived from import analysis tools. Manual content only for conventions and rules that cannot be inferred from code.
 
-> **Overview:** Maps how modules depend on each other. Agents use this to understand the impact of changes. This file is **auto-regenerable** — prefer tool-based import analysis for ground truth, and treat manual entries as supplementary.
+> **Overview:** Maps how modules depend on each other. Agents use this to understand the impact of changes. This file is **auto-regenerable** - prefer tool-based import analysis for ground truth, and treat manual entries as supplementary.
 
 ---
 
@@ -48,7 +48,7 @@ UserService
 
 ## Dependency Rules
 
-- Controllers may depend on Services — not the other way around
-- Services may depend on Models — not the other way around
+- Controllers may depend on Services - not the other way around
+- Services may depend on Models - not the other way around
 - Utils must have no dependencies on application modules
 - Config module must not depend on any application code

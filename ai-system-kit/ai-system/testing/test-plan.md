@@ -5,7 +5,7 @@
 > - last-verified-against-code: (set after test plan review)
 > - staleness-policy: re-verify if new features are added
 
-> **Overview:** Defines what needs to be tested and at what level. Referenced by `verify-work.md` during the quality gate. Updated as new features are added. Per engineering principles §19, coverage is expected across **all three tiers proportionally** — many unit tests, fewer integration tests, fewest e2e — not e2e-only or untested-only; this file must show that coverage, not just "tests exist."
+> **Overview:** Defines what needs to be tested and at what level. Referenced by `verify-work.md` during the quality gate. Updated as new features are added. Per engineering principles §19, coverage is expected across **all three tiers proportionally** - many unit tests, fewer integration tests, fewest e2e - not e2e-only or untested-only; this file must show that coverage, not just "tests exist."
 
 ---
 

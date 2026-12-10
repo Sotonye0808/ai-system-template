@@ -9,7 +9,7 @@
 
 ---
 
-## Phase 1 — Foundation
+## Phase 1 - Foundation
 
 - [ ] Repository structure and folder conventions established
 - [ ] Configuration system implemented (env vars, config files)
@@ -19,7 +19,7 @@
 
 ---
 
-## Phase 2 — Core Features
+## Phase 2 - Core Features
 
 - [ ] [Feature 1]
 - [ ] [Feature 2]
@@ -27,14 +27,14 @@
 
 ---
 
-## Phase 3 — Secondary Features
+## Phase 3 - Secondary Features
 
 - [ ] [Feature 4]
 - [ ] [Feature 5]
 
 ---
 
-## Phase 4 — Quality & Polish
+## Phase 4 - Quality & Polish
 
 - [ ] Unit test coverage for core modules
 - [ ] Integration tests for critical paths
@@ -44,7 +44,7 @@
 
 ---
 
-## Phase 5 — Launch Preparation
+## Phase 5 - Launch Preparation
 
 - [ ] Production environment configured
 - [ ] Security audit (auth, input validation, secrets)

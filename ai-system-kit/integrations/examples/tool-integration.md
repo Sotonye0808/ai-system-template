@@ -1,6 +1,6 @@
 # Example: Wiring an AI Tool to `ai-system`
 
-> **Non-normative — this is an example only.** The `ai-system` kit works with any AI-assisted development tool. This file shows one possible integration pattern. Adapt it to your specific tooling stack.
+> **Non-normative - this is an example only.** The `ai-system` kit works with any AI-assisted development tool. This file shows one possible integration pattern. Adapt it to your specific tooling stack.
 
 ---
 
@@ -70,6 +70,6 @@ If your tooling supports startup automation:
 
 ## What NOT to Configure
 
-- Do NOT hardcode specific model names or providers in the `ai-system` files — the system is model-agnostic
-- Do NOT add tool-specific config files (YAML, JSON, TOML for a specific extension) inside `ai-system/` — keep those in their standard locations (e.g., `.vscode/`, `~/.config/`, project root)
-- Do NOT commit API keys or secrets to `ai-system/` — use `.env` or the tool's own credential store
+- Do NOT hardcode specific model names or providers in the `ai-system` files - the system is model-agnostic
+- Do NOT add tool-specific config files (YAML, JSON, TOML for a specific extension) inside `ai-system/` - keep those in their standard locations (e.g., `.vscode/`, `~/.config/`, project root)
+- Do NOT commit API keys or secrets to `ai-system/` - use `.env` or the tool's own credential store

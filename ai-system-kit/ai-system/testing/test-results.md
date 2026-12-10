@@ -3,7 +3,7 @@
 > **Metadata**
 > - last-updated-by: (set on first run)
 > - last-verified-against-code: (set after test run)
-> - staleness-policy: overwritten on every test run — always current
+> - staleness-policy: overwritten on every test run - always current
 
 > **Overview:** Latest test run results. Updated by agents after running tests. Gives a quick snapshot of current project health.
 
@@ -17,9 +17,9 @@
 **Results:**
 | Suite | Passed | Failed | Skipped |
 |-------|--------|--------|---------|
-| Unit | — | — | — |
-| Integration | — | — | — |
-| E2E | — | — | — |
+| Unit | - | - | - |
+| Integration | - | - | - |
+| E2E | - | - | - |
 
 **Overall Status:** [ Passing | Failing | Partial ]
 

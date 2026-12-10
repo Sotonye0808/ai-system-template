@@ -11,7 +11,7 @@
 
 ## Project Purpose
 
-[Describe the project goal in plain language — 3-5 sentences]
+[Describe the project goal in plain language - 3-5 sentences]
 
 ---
 

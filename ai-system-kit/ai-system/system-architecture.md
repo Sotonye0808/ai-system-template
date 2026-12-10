@@ -5,7 +5,7 @@
 > - last-verified-against-code: (set when architecture matches actual code)
 > - staleness-policy: re-verify before trusting if any architecture-affecting commits have been made since last-verified-against-code
 
-> **Overview:** How the system is structured — layers, modules, data flow, and configuration. Agents designing or changing structure must read this first.
+> **Overview:** How the system is structured - layers, modules, data flow, and configuration. Agents designing or changing structure must read this first.
 
 ---
 
@@ -64,7 +64,7 @@ Client (Browser / Mobile)
 | [key] | [what it controls] | [.env / config file] | [value] |
 | `ENABLE_DESIGN_VIEWER` | Mounts the dev-only design-asset viewer at `/__design/*`; must be false in production builds | .env | false |
 
-All config points listed here should follow the fallback discipline from `standards/engineering-principles.md` §1 and §3 — every config-driven value must have a documented, safe fallback so the system degrades gracefully if the value is missing or malformed.
+All config points listed here should follow the fallback discipline from `standards/engineering-principles.md` §1 and §3 - every config-driven value must have a documented, safe fallback so the system degrades gracefully if the value is missing or malformed.
 
 ---
 
@@ -82,11 +82,11 @@ If the project exposes a CLI for observing/verifying application behavior end-to
 
 This is the "undo" instinct applied one layer up from data (§22 covers user-facing undo; this covers deployments). Document the project's actual rollback mechanism here so `commands/fix-build.md` knows it exists as an escalation option, not just "fix forward":
 
-- **Previous-build promotion** — what gets re-deployed, and how.
-- **DB migration reversibility** — are migrations down-migratable? What state is recoverable?
-- **Feature-flag kill switch** — is there a flag that disables a bad feature without a deploy?
+- **Previous-build promotion** - what gets re-deployed, and how.
+- **DB migration reversibility** - are migrations down-migratable? What state is recoverable?
+- **Feature-flag kill switch** - is there a flag that disables a bad feature without a deploy?
 
-If the project has no documented rollback mechanism, say so explicitly here — that is itself a known constraint.
+If the project has no documented rollback mechanism, say so explicitly here - that is itself a known constraint.
 
 ---
 
@@ -97,7 +97,7 @@ If the project has no documented rollback mechanism, say so explicitly here — 
 | Frontend | [e.g. React / Next.js] | [version] |
 | Backend | [e.g. Node.js / Express] | [version] |
 | Database | [e.g. PostgreSQL] | [version] |
-| Auth | [e.g. JWT] | — |
+| Auth | [e.g. JWT] | - |
 
 ---
 

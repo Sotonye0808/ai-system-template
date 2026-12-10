@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { checkWritingStandard } from './writing.js';
 
 /**
  * Resolve the active ai-system paths from a project/template root.
@@ -562,6 +563,30 @@ export function checkSystemHealth(paths) {
         }
       }
     }
+  }
+
+  // 8. v4.1 files (warn only, so a project on 4.0.x still passes)
+  for (const rel of ['protocols/environment-readiness.md', 'testing/qa-profile.md', 'standards/writing-standard.md']) {
+    if (!fs.existsSync(path.join(paths.aiSystemDir, ...rel.split('/')))) {
+      findings.push({ severity: 'warn', check: 'v4.1-files', message: `Missing ${rel}. Run pull-template-update.md to add it.` });
+    }
+  }
+
+  // 8b. v4.2.0 files (warn only, so a project on 4.1.x still passes)
+  for (const rel of ['protocols/ui-quality-gate.md', 'tools/integrations/design-sources.md', 'tools/integrations/design-sources.json']) {
+    if (!fs.existsSync(path.join(paths.aiSystemDir, ...rel.split('/')))) {
+      findings.push({ severity: 'warn', check: 'v4.2-files', message: `Missing ${rel}. Run pull-template-update.md to add it.` });
+    }
+  }
+
+  // 9. Writing standard: no em dashes in the kit docs (warn only)
+  const dashReport = checkWritingStandard(paths, { limit: 0 });
+  if (dashReport.summary['em-dash'] > 0) {
+    findings.push({
+      severity: 'warn',
+      check: 'writing-standard',
+      message: `${dashReport.summary['em-dash']} em dash(es) in ai-system docs. Run check_writing_standard and fix them.`,
+    });
   }
 
   const errors = findings.filter((f) => f.severity === 'error');

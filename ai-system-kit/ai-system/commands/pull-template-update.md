@@ -6,7 +6,7 @@
 > - last-verified-against-code: (set on first run)
 > - staleness-policy: re-verify if the version-comparison or merge policy changes
 
-> **Overview:** Pull-based template update propagation. Compares the installed kit's recorded version (in `ai-context.md` metadata, set at bootstrap) against the upstream template's `VERSION`. If newer, fetches changed files and new subsystems (`repair-seeds/`, `evals/`, `skills/packs/`, `index/file-summaries.md`, `index/state.md`, `integrations/adapters/`), diffs them against local copies, and **proposes** a merge — never silently overwriting local customizations.
+> **Overview:** Pull-based template update propagation. Compares the installed kit's recorded version (in `ai-context.md` metadata, set at bootstrap) against the upstream template's `VERSION`. If newer, fetches changed files and new subsystems (`repair-seeds/`, `evals/`, `skills/packs/`, `index/file-summaries.md`, `index/state.md`, `integrations/adapters/`), diffs them against local copies, and **proposes** a merge - never silently overwriting local customizations.
 
 ---
 
@@ -19,7 +19,7 @@
 | Checks `memory/project-decisions.md` for logged local customizations first | Does not merge if local divergence is logged |
 | Produces a human-reviewable diff and proposal | Does not make assumptions about specific AI tools / network availability of the remote |
 
-**Chains to:** `None` mandatory — the output is a proposal for a human. After human approval, invoke `sync-context.md` for freshness. Logs a `checkpoints/session-log.md` entry with `chain: pull-template-update.md -> None | ran`.
+**Chains to:** `None` mandatory - the output is a proposal for a human. After human approval, invoke `sync-context.md` for freshness. Logs a `checkpoints/session-log.md` entry with `chain: pull-template-update.md -> None | ran`.
 
 ---
 

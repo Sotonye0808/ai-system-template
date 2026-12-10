@@ -13,7 +13,7 @@
 ## Entry Format
 
 ```
-## [Date] — [Sprint or Session Title]
+## [Date] - [Sprint or Session Title]
 
 **Summary:**
 [2-4 sentence overview of what was accomplished]
@@ -35,7 +35,7 @@
 
 ---
 
-## [DATE] — Project Initialization
+## [DATE] - Project Initialization
 
 **Summary:**
 Project repository created and ai-system documentation structure initialized. Bootstrap prompt run to establish initial architecture understanding. Task queue populated with first sprint tasks.
@@ -47,7 +47,7 @@ Project repository created and ai-system documentation structure initialized. Bo
 
 **Key Changes:**
 
-- None yet — project start
+- None yet - project start
 
 **Next Sprint Focus:**
 Begin first development tasks from task-queue.md

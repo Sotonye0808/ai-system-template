@@ -5,7 +5,7 @@
 > - last-verified-against-code: (set after visual audit)
 > - staleness-policy: re-verify if UI components or styling dependencies change
 
-> **Overview:** Visual language, component patterns, and UX principles. Agents building UI must read this before writing any frontend code. The colour, typography, and spacing tables below are the **single source of truth** for design tokens (per `standards/engineering-principles.md` §5) — components must consume these tokens rather than redeclaring values.
+> **Overview:** Visual language, component patterns, and UX principles. Agents building UI must read this before writing any frontend code. The colour, typography, and spacing tables below are the **single source of truth** for design tokens (per `standards/engineering-principles.md` §5) - components must consume these tokens rather than redeclaring values.
 
 ---
 
@@ -51,7 +51,7 @@
 - Error messages: [placement and style]
 
 ### Navigation
-- [sidebar / topnav / tabs — describe pattern]
+- [sidebar / topnav / tabs - describe pattern]
 
 ### Cards / Containers
 - [shadow, border radius, padding]
@@ -91,7 +91,7 @@
 
 ## Reference Library
 
-External design languages — competitor, inspiration, or reference sites — pulled into `design-references/<name>/DESIGN.md` (Tier 4, read when explicitly relevant). The `generate-design-md` command creates them.
+External design languages - competitor, inspiration, or reference sites - pulled into `design-references/<name>/DESIGN.md` (Tier 4, read when explicitly relevant). The `generate-design-md` command creates them.
 
 These are **inputs to be reconciled**, never the project's source of truth. The token tables in this file remain the single source of truth per engineering principles §5. Promotion from a reference into the project's real tokens is a human decision, not an agent write.
 
@@ -101,12 +101,12 @@ See `design-references/README.md` for the folder contract.
 
 ## Design Asset Viewer (dev-only entry point)
 
-A human-facing route to browse design assets — HTML mocks, images, PDFs — without those assets touching the app's real route table when deployed. This is a dev tool, not an agent workflow, and it is itself governed by the engineering principles like any other page.
+A human-facing route to browse design assets - HTML mocks, images, PDFs - without those assets touching the app's real route table when deployed. This is a dev tool, not an agent workflow, and it is itself governed by the engineering principles like any other page.
 
 **Hard rules (not conventions):**
-- Mounted at a distinct, configurable base path (e.g. `/__design/*`) on its own router/middleware branch — never nested under app routes.
-- **Gated:** only mountable when the env flag is set (e.g. `ENABLE_DESIGN_VIEWER=true`), defaulting off. **Never enabled in a production build regardless of the flag** — this is a hard rule, not a convention.
-- Reads a config manifest (engineering principles §1) listing which local folders/paths it is allowed to serve — never an open filesystem browser.
+- Mounted at a distinct, configurable base path (e.g. `/__design/*`) on its own router/middleware branch - never nested under app routes.
+- **Gated:** only mountable when the env flag is set (e.g. `ENABLE_DESIGN_VIEWER=true`), defaulting off. **Never enabled in a production build regardless of the flag** - this is a hard rule, not a convention.
+- Reads a config manifest (engineering principles §1) listing which local folders/paths it is allowed to serve - never an open filesystem browser.
 - No hardcoded asset lists in code.
 
 **Rendering by type:**

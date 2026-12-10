@@ -18,3 +18,23 @@ Format: `### <path>` followed by 1–3 concise lines (`Purpose`, `Exports`, `Las
 - **Purpose:** [One-line responsibility]
 - **Exports:** `[symbolA, symbolB]`
 - **Last-changed:** `YYYY-MM-DD`
+
+### mcp-server/lib/design.js
+- **Purpose:** Design guidance and design data tools; both degrade when the optional design pack is absent.
+- **Exports:** `getDesignGuidance(paths, topic)`, `searchDesignData(paths, kind, query)`, `designPackAvailable(paths)`
+- **Last-changed:** `2026-12-09`
+
+### ai-system/protocols/ui-quality-gate.md
+- **Purpose:** Always-present UI gate: when it applies, live or static mode, four status words, five static check areas.
+- **Exports:** n/a (protocol document)
+- **Last-changed:** `2026-12-09`
+
+### ai-system/skills/packs/design/PACK.md
+- **Purpose:** Pack 12 manifest: five skills, data files, and attribution; states that core works without it.
+- **Exports:** n/a (pack manifest)
+- **Last-changed:** `2026-12-09`
+
+### ai-system/tools/integrations/design-sources.md
+- **Purpose:** The ten pinned design sources with SHA, license, what we use, what we skipped, install commands.
+- **Exports:** n/a (index document; JSON twin is `design-sources.json`)
+- **Last-changed:** `2026-12-09`

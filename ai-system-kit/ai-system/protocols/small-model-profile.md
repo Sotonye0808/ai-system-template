@@ -35,6 +35,6 @@ chain: <command> -> <next> | ran | skipped(<short-reason>)
 
 - [ ] Preflight receipt written in `checkpoints/in-progress.md`
 - [ ] Every atomic step's `Done when:` condition met
-- [ ] QA gate checked (tests/lint/typecheck or manual trace stated)
+- [ ] QA gate checked: packages restored if needed, then tests/lint/build run (or a blocked reason with attempts)
 - [ ] `chain:` ledger line appended to `checkpoints/session-log.md`
 - [ ] Closing-turn summary lists what ran, gate results, and next step

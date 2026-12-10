@@ -1,28 +1,28 @@
-# Development Checkpoints — Session Log
+# Development Checkpoints - Session Log
 
 > **Metadata**
 >
 > - last-updated-by: (set on first entry)
 > - last-verified-against-code: (set after each session)
-> - staleness-policy: append-only — never modify past entries
+> - staleness-policy: append-only - never modify past entries
 
-> **Overview:** Append-only running log of development sessions. Each entry records what was completed, what comes next, and which files were modified. Agents write here at the end of every session so work can be resumed without re-reading the entire codebase. This file is the **append-only historical record** — use `checkpoints/in-progress.md` for current in-progress work.
+> **Overview:** Append-only running log of development sessions. Each entry records what was completed, what comes next, and which files were modified. Agents write here at the end of every session so work can be resumed without re-reading the entire codebase. This file is the **append-only historical record** - use `checkpoints/in-progress.md` for current in-progress work.
 
 ---
 
 ## Log Format
 
 ```
-## Session [number] — [date]
+## Session [number] - [date]
 
 **Completed:**
 [What was finished this session]
 
 **Files Modified:**
-- [file path] — [what changed]
+- [file path] - [what changed]
 
 **Next Task:**
-[Exact next step — be specific]
+[Exact next step - be specific]
 
 **Assumptions Made:**
 [Any assumptions logged per the quality gate]
@@ -40,7 +40,7 @@
 
 ---
 
-## Session 1 — [DATE]
+## Session 1 - [DATE]
 
 **Completed:**
 Initial ai-system setup and project bootstrap
@@ -56,4 +56,4 @@ Run dev-cycle.md to begin first development task from task-queue.md
 None
 
 **Notes / Blockers:**
-None — fresh project start
+None - fresh project start

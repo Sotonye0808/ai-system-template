@@ -1,8 +1,8 @@
-# AI-Assisted Development System (`ai-system`) — v4.0.1
+# AI-Assisted Development System (`ai-system`) - v4.0.1
 
 ## Overview
 
-A vendor-neutral, model-agnostic framework for AI-assisted software development. Provides structured documentation, command-driven workflows, obedience-hardened protocols, cross-project repair seeds, optional stack packs, and an MCP server so any AI coding tool — CLI, IDE extension, API loop, or autonomous agent — works consistently.
+A vendor-neutral, model-agnostic framework for AI-assisted software development. Provides structured documentation, command-driven workflows, obedience-hardened protocols, cross-project repair seeds, optional stack packs, and an MCP server so any AI coding tool - CLI, IDE extension, API loop, or autonomous agent - works consistently.
 
 ## Philosophy
 
@@ -10,7 +10,7 @@ A vendor-neutral, model-agnostic framework for AI-assisted software development.
 - **Obedience-hardened.** Preflight receipts, atomic `Done when:` steps, `chain:` ledger lines, `Before You Stop` checklists, a <=40-line `small-model-profile.md`, and per-command `evals/` keep fast/small models on track.
 - **Token-economic (index-first).** Agents read `index/state.md` (<30 lines), `index/repo-map.md`, and `index/file-summaries.md` before opening source files.
 - **Self-repairing from real incidents.** `repair-seeds/` captures 12 cross-project failure classes from real production, DB, auth, payment, UI, and CI/CD incidents; `fix-build.md` searches seeds before debugging from scratch.
-- **Optional stack packs.** 11 add-on packs in `skills/packs/` extend expertise per language/infra without bloating core; with zero packs installed, core works identically.
+- **Optional stack packs.** 12 add-on packs in `skills/packs/` extend expertise per language/infra without bloating core; with zero packs installed, core works identically.
 - **Interruption-safe & closed-loop.** Checkpoint tracking (`in-progress.md`, append-only `session-log.md`) and a 9-point QA gate prevent half-done or unverified handoffs.
 - **File-based state + MCP exposable.** Everything lives in plain Markdown in git, and `mcp-server/` exposes the entire kit over stdio MCP.
 
@@ -33,7 +33,7 @@ ai-system-template/
 │       ├── agents/                 # Role definitions (Planner, Architect, Implementer, Reviewer, Tester-QA, Historian)
 │       ├── commands/               # 17 atomic command pipelines with Contracts, Chains, Done-when & Stop lines
 │       ├── evals/                  # Bad/good transcript evals for every command
-│       ├── skills/                 # 9 core skills + optional skills/packs/<pack>/ (11 packs)
+│       ├── skills/                 # 9 core skills + optional skills/packs/<pack>/ (12 packs)
 │       ├── repair-seeds/           # 12 cross-project genericized failure seeds + README index
 │       ├── repair-system.md        # Project error knowledge base linking repair-seeds/
 │       ├── tools/                  # External resource registry (registry.md + integrations/)
@@ -58,7 +58,7 @@ ai-system-template/
 3. Run bootstrap:
    ```
    Execute command: bootstrap-project.md
-   Directive: [describe your project — stack, architecture, and desired stack packs]
+   Directive: [describe your project - stack, architecture, and desired stack packs]
    ```
 4. Run your daily loop or feature pipeline:
    ```
@@ -85,10 +85,10 @@ Copy `program-hub-kit/` **once** into a dedicated hub repository (see [program-h
 
 | Tier | Token Budget | Files | When |
 | --- | --- | --- | --- |
-| 1 — Always Read | ~1.5k | `ai-context.md`, `context-tiering.md`, `quality-gate.md`, `escalation-rules.md` (or `small-model-profile.md`) | Every session |
-| 2 — Task Scope | ~3k | `index/state.md`, `task-queue.md`, role file, `system-architecture.md`, `repair-system.md` | When task is known |
-| 3 — On Demand | ~5k | `index/repo-map.md`, `index/file-summaries.md`, `repair-seeds/README.md`, `skills/`, `skills/packs/`, `tools/` | When domain is touched |
-| 4 — Reference | ~1.5k | `evals/`, `repair-seeds/<file>.md`, `design-references/`, `memory/architecture-history.md`, `session-log.md` | Explicitly needed |
+| 1 - Always Read | ~1.5k | `ai-context.md`, `context-tiering.md`, `quality-gate.md`, `escalation-rules.md` (or `small-model-profile.md`) | Every session |
+| 2 - Task Scope | ~3k | `index/state.md`, `task-queue.md`, role file, `system-architecture.md`, `repair-system.md` | When task is known |
+| 3 - On Demand | ~5k | `index/repo-map.md`, `index/file-summaries.md`, `repair-seeds/README.md`, `skills/`, `skills/packs/`, `tools/` | When domain is touched |
+| 4 - Reference | ~1.5k | `evals/`, `repair-seeds/<file>.md`, `design-references/`, `memory/architecture-history.md`, `session-log.md` | Explicitly needed |
 
 ## License
 
