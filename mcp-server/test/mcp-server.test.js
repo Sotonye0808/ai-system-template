@@ -322,6 +322,32 @@ test('search_design_data matches by kind and carries provenance', () => {
   assert.ok(unknown.message.includes('Unknown kind'));
 });
 
+test('detectEnvironment reports runner browser availability only from the environment signal', () => {
+  const root = tempProject({
+    'package.json': JSON.stringify({ scripts: { test: 'y' } }),
+  });
+  const old = process.env.AI_SYSTEM_BROWSER_MCP;
+  try {
+    delete process.env.AI_SYSTEM_BROWSER_MCP;
+    const withoutBrowser = detectEnvironment(root, ['src/app.tsx']);
+    assert.equal(withoutBrowser.browser.available, false);
+    assert.equal(withoutBrowser.browser.tool, null);
+    assert.equal(withoutBrowser.notes.some((n) => n.includes('Browser MCP available')), false);
+
+    process.env.AI_SYSTEM_BROWSER_MCP = 'browser';
+    const withBrowser = detectEnvironment(root, ['src/app.tsx']);
+    assert.equal(withBrowser.browser.available, true);
+    assert.equal(withBrowser.browser.tool, 'browser');
+    assert.equal(withBrowser.notes.some((n) => n.includes('live mode')), true);
+
+    const notUi = detectEnvironment(root, ['README.md']);
+    assert.equal(notUi.notes.some((n) => n.includes('live mode')), false);
+  } finally {
+    if (old === undefined) delete process.env.AI_SYSTEM_BROWSER_MCP;
+    else process.env.AI_SYSTEM_BROWSER_MCP = old;
+  }
+});
+
 test('detectEnvironment reports the ui flag for UI paths and false for docs', () => {
   const root = tempProject({
     'package.json': JSON.stringify({ scripts: { test: 'y' } }),

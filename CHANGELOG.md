@@ -2,6 +2,10 @@
 
 Semantic versioning. Each release lists changes for projects bootstrapped from an earlier template version.
 
+## [4.2.1] - Runner browser awareness
+
+The MCP environment report now exposes Playwright MCP only through `AI_SYSTEM_BROWSER_MCP`. The browser field is unavailable with the variable unset. When UI files changed and the browser is available, the report directs the agent to run the UI quality gate in live mode on localhost. The UI protocol and tool registry document runner-started Playwright MCP. Version metadata is 4.2.1.
+
 ## [4.2.0] - Design flow integration
 
 Ten third-party design resources were reviewed, distilled in our own words, and released as an optional `design` pack plus a source index. A new always-present UI quality gate protocol makes interface checks a first-class part of the quality gate. No command is renumbered. No quality criterion is added. A 4.1.0 project still passes `check_system_health`.

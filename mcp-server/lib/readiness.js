@@ -167,9 +167,16 @@ export function detectEnvironment(root, changedPaths) {
     .find((p) => fs.existsSync(p));
 
   const notes = [];
+  const browserAvailable = Boolean(process.env.AI_SYSTEM_BROWSER_MCP);
+  const browser = browserAvailable
+    ? { available: true, tool: 'browser' }
+    : { available: false, tool: null };
   const uiPaths = changed.filter((p) => UI_EXT.test(p));
   const ui = uiPaths.length > 0;
   if (ui) notes.push('UI files changed: run protocols/ui-quality-gate.md. State the mode (live or static) in the report.');
+  if (ui && browser.available) {
+    notes.push('Browser MCP available. Run the UI gate in live mode. Start the local dev server first and browse localhost only.');
+  }
   if (profile) notes.push('testing/qa-profile.md exists: its commands win over the guesses below.');
   if (!stacks.length) notes.push('No known stack detected. Look for the build and test commands yourself and write them to testing/qa-profile.md.');
   if (headless) notes.push('Headless session. Nobody can answer questions. Restore dependencies and run the gates without asking.');
@@ -181,6 +188,7 @@ export function detectEnvironment(root, changedPaths) {
   return {
     headless, signals, change: { ...change, files: changed.length, planningTier },
     ui,
+    browser,
     uiFiles: uiPaths,
     stacks: stacks.map(({ name, root: r, packageManager, installCommand, installed, workspace, gates, hasLockfile }) =>
       ({ name, root: r, packageManager, installCommand, installed, workspace, gates, hasLockfile })),
